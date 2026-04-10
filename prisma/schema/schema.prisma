@@ -1,0 +1,72 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  // output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// model User {
+//   id                 String   @id @db.Uuid
+//   name               String   @db.VarChar(255)
+//   email              String   @unique @db.VarChar(100)
+//   phone_number       String   @unique @db.VarChar(30)
+//   username           String   @unique @db.VarChar(100)
+//   photo_profile      String?  @db.VarChar(255)
+//   encrypted_password String   @db.VarChar(255)
+//   token_version      Int      @default(0) @db.Integer
+//   created_at         DateTime @default(now()) @db.Timestamptz()
+
+//   // stores Store[]
+
+//   @@map("users")
+// }
+
+// model Store {
+//   id           String   @id @db.Uuid
+//   user_id      String   @db.Uuid
+//   slug         String   @unique @db.VarChar(255)
+//   name         String   @unique @db.VarChar(255)
+//   email        String   @unique @db.VarChar(100)
+//   phone_number String   @unique @db.VarChar(30)
+//   logo         String?  @db.VarChar(255)
+//   status       String   @db.VarChar(50)
+//   ratting      Decimal  @db.Decimal(3, 2)
+//   address      String   @db.Text
+//   description  String   @db.Text
+//   created_at   DateTime @default(now()) @db.Timestamptz()
+
+//   user     User      @relation(fields: [user_id], references: [id])
+//   products Product[]
+
+//   @@map("stores")
+// }
+
+// model Product {
+//   id                     String   @id @db.Uuid
+//   store_id               String   @db.Uuid
+//   sku                    String   @db.VarChar(255)
+//   slug                   String   @db.VarChar(255)
+//   name                   String   @db.VarChar(255)
+//   description            String   @db.Text
+//   additional_information Json?    @db.JsonB
+//   uom                    String   @db.VarChar(20)
+//   price                  Decimal  @db.Decimal(12, 2)
+//   expired_at             DateTime @db.Timestamptz()
+//   status                 String   @db.VarChar(30)
+//   quantity_avaable     Int      @db.Integer
+//   created_at             DateTime @default(now()) @db.Timestamptz()
+//   updated_at             DateTime @default(now()) @db.Timestamptz()
+
+//   store Store @relation(fields: [store_id], references: [id])
+
+//   @@unique([store_id, slug])
+//   @@map("products")
+// }

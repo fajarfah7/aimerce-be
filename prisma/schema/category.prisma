@@ -1,0 +1,11 @@
+model Category {
+    id         String   @id @db.Uuid
+    name       String   @db.VarChar(255)
+    code       String   @db.VarChar(100)
+    created_at DateTime @default(now()) @db.Timestamptz()
+    updated_at DateTime @default(now()) @db.Timestamptz()
+
+    products Product[]
+
+    @@map("categories")
+}
