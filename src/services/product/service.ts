@@ -119,13 +119,32 @@ export function createProductService(
                     content: fullResponse,
                 });
             } catch (e: unknown) {
-                console.log('error ollama ==>', e);
                 throw new AppError(
                     HTTPStatusMessage[HTTPStatus.INTERNAL_SERVER_ERROR],
                     HTTPStatus.INTERNAL_SERVER_ERROR,
                     e,
                 );
             }
+        },
+        async getProductChats(
+            userId: string,
+            storeSlug: string,
+            productSlug: string,
+        ): Promise<ChatMessage[] | null> {
+            let product =
+                await db.ProductRepository.findByStoreSlugAnProductSlug(
+                    storeSlug,
+                    productSlug,
+                );
+            if (!product)
+                throw new AppError(
+                    'product not found',
+                    HTTPStatus.NOT_FOUND,
+                );
+
+            const chatKey: string = createChatKey(userId, product.id);
+
+            return await cacheChat.getMessages(chatKey);
         },
         async getProductCards(
             q: PaginationRequest,

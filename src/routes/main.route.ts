@@ -36,6 +36,11 @@ export const getRouter = (controller: Controller): Router => {
     );
 
     // PRODUCT
+    router.get(
+        '/product/chat/:store_slug/:product_slug',
+        authMiddleware,
+        controller.Product.getProductChat,
+    );
     router.post(
         '/product/chat/:store_slug/:product_slug',
         authMiddleware,

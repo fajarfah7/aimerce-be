@@ -19,6 +19,7 @@ import {
     PaginationRequest,
 } from '@/repositories/database/base.repository';
 import { ProductCardResult } from '@/services/product/dto';
+import { ChatMessage } from '@/domains/chat.domain';
 
 export function createProductController(
     productService: ProductService,
@@ -88,13 +89,40 @@ export function createProductController(
                 }
                 res.end();
             } catch (e: unknown) {
-                console.log('error ==>', e);
                 const error: ResponseError = formatResponseError(e);
                 if (!res.headersSent) {
                     res.status(error.http_status).json(error);
                 } else {
                     res.end();
                 }
+            }
+        },
+        async getProductChat(req: Request, res: Response) {
+            try {
+                const userId: string = StringSchema('id').parse(
+                    req.credentials?.id,
+                );
+                const storeSlug: string = StringSchema('store_slug').parse(
+                    getUrlParams(req.params.store_slug),
+                );
+                const productSlug: string = StringSchema(
+                    'product_slug',
+                ).parse(getUrlParams(req.params.product_slug));
+
+                const chats: ChatMessage[] | null =
+                    await productService.getProductChats(
+                        userId,
+                        storeSlug,
+                        productSlug,
+                    );
+
+                const response: ResponseSuccess<ChatMessage[] | null> =
+                    formatResponseSuccess(HTTPStatus.OK, chats);
+                return res.status(response.http_status).json(response);
+            } catch (e: unknown) {
+                console.log('error ==>', e);
+                const error: ResponseError = formatResponseError(e);
+                return res.status(error.http_status).json(error);
             }
         },
         async getProductCards(req: Request, res: Response) {
